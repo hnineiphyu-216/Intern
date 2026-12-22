@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Verify Password Reset — EmployeeHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="app-shell">
+    <div class="page-wrap employee-form-page">
+        <div class="page-title-row">
+            <div>
+                <div class="date-label">ACCOUNT SECURITY</div>
+                <h1>Verify OTP and reset password</h1>
+                <p th:text="|Enter the code sent to ${employee.email}, then set a new password.|">
+                    Enter the code sent to the user's email.
+                </p>
+            </div>
+        </div>
+        <script th:if="${passwordMessage}" th:inline="javascript">
+            window.alert([[${passwordMessage}]]);
+        </script>
+        <script th:if="${passwordError}" th:inline="javascript">
+            window.alert([[${passwordError}]]);
+        </script>
+        <section class="panel employee-form-panel">
+            <form th:action="@{${verifyOtpAction}}" method="post">
+                <div class="form-grid">
+                    <label class="field" for="otp">OTP code
+                        <input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                               pattern="[0-9]{6}" maxlength="6" minlength="6" required>
+                    </label>
+                    <label class="field" for="newPassword">New password
+                        <input id="newPassword" name="newPassword" type="password" minlength="6" required>
+                    </label>
+                    <label class="field" for="confirmPassword">Confirm new password
+                        <input id="confirmPassword" name="confirmPassword" type="password" minlength="6" required>
+                    </label>
+                    <div class="modal-footer">
+                        <a th:href="@{${cancelAction}}" class="button button-secondary">Cancel</a>
+                        <button type="submit" class="button button-primary">Verify and reset password</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

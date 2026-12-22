@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Edit Employee — EmployeeHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="app-shell">
+    <div class="page-wrap employee-form-page">
+        <div class="page-title-row">
+            <div>
+                <div class="date-label">EMPLOYEE</div>
+                <h1>Edit employee</h1>
+            </div>
+        </div>
+        <section class="panel employee-form-panel">
+            <form th:action="@{/employee/{id}/edit(id=${employee.id})}" th:object="${employee}" method="post">
+                <div class="form-grid">
+                    <label class="field" for="name">Name
+                        <input id="name" type="text" th:field="*{name}" required>
+                    </label>
+                    <label class="field" for="email">Email
+                        <input id="email" type="email" th:field="*{email}" required>
+                    </label>
+                    <label class="field" for="role">Role
+                        <select id="role" th:field="*{role}" required>
+                            <option value="Member">Member</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </label>
+                    <label class="field" for="departmentIds">Departments
+                        <select id="departmentIds" name="departmentIds" multiple size="4">
+                            <option th:each="department : ${departments}"
+                                    th:value="${department.id}"
+                                    th:text="${department.dept_name}"
+                                    th:selected="${selectedDepartmentIds.contains(department.id)}"></option>
+                        </select>
+                        <span>Select the departments this employee belongs to.</span>
+                    </label>
+                    <div class="modal-footer">
+                        <a th:href="@{/employee}" class="button button-secondary">Cancel</a>
+                        <button type="submit" class="button button-primary">Update →</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

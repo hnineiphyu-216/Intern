@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Request Password Reset — EmployeeHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="app-shell">
+    <div class="page-wrap employee-form-page">
+        <div class="page-title-row">
+            <div>
+                <div class="date-label">ACCOUNT SECURITY</div>
+                <h1>Send OTP to account Gmail</h1>
+                <p th:text="|The OTP will be sent to this account's registered email: ${employee.email}.|">
+                    The OTP will be sent to the account's registered Gmail.
+                </p>
+            </div>
+        </div>
+        <section class="panel employee-form-panel">
+            <form th:action="@{${sendOtpAction}}" method="post">
+                <div class="modal-footer">
+                    <a th:href="@{${cancelAction}}" class="button button-secondary">Cancel</a>
+                    <button type="submit" class="button button-primary">Send OTP to this Gmail</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

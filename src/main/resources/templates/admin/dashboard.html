@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Overview — EmployeeHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body data-page="dashboard">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar"><a class="brand sidebar-brand" th:href="@{/admin}"><span
+                    class="brand-mark">EH</span><span>EmployeeHub</span></a>
+            <nav class="main-nav"><a class="nav-item active" th:href="@{/admin}"><span class="nav-icon">▦</span>
+                    Overview</a><a class="nav-item" th:href="@{/employee}"><span class="nav-icon">♙</span> Employee
+                </a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" id="signOut">
+                        Sign out <span>↗</span>
+                    </button>
+                </form>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div>
+                        <a th:href="@{/employee/add}">Add Employee →</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-area">
+            <div class="page-wrap">
+                <section>
+                    <div class="access-message" role="status">
+                        Admins can reset their own password and Member passwords only. Managers can reset their own password and Members in their assigned departments.
+                    </div>
+                    <div class="access-message success-message" role="status" th:if="${departmentMessage}"
+                         th:text="${departmentMessage}"></div>
+                    <div class="access-message error-message" role="alert" th:if="${departmentError}"
+                         th:text="${departmentError}"></div>
+                    <div class="content-grid">
+                        <section class="panel employee-panel" id="departments">
+                            <div class="panel-heading">
+                                <h2>Departments</h2>
+                            </div>
+                            <form th:action="@{/admin/departments}" method="post">
+                                <label class="field" for="departmentName">Create department
+                                    <input id="departmentName" name="departmentName" type="text"
+                                           maxlength="150" required>
+                                </label>
+                                <button type="submit" class="button button-primary">Create department</button>
+                            </form>
+                            <div class="table-scroll department-list">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="department, row : ${departments}">
+                                            <td th:text="${row.count}"></td>
+                                            <td th:text="${department.dept_name}"></td>
+                                        </tr>
+                                        <tr th:if="${#lists.isEmpty(departments)}">
+                                            <td colspan="2" class="empty-state">No departments yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section class="panel employee-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2>Manager Role</h2>
+                                </div><a class="text-button" th:href="@{/employee}">View All →</a>
+                            </div>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="e ,row :${manager_role}">
+                                            <td th:text="${row.count}"></td>
+                                            <td th:text="${e.name}"></td>
+                                            <td th:text="${e.email}"></td>
+                                            <td th:text="${e.role}"></td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="recentEmpty" class="empty-state hidden"><a class="button button-secondary"
+                                    th:href="@{/employee/add}">Add Employee →</a>
+                            </div>
+                        </section>
+                        <section class="panel employee-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2>Member Role</h2>
+                                </div>
+                            </div>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="e ,row :${member_role}">
+                                            <td th:text="${row.count}"></td>
+                                            <td th:text="${e.name}"></td>
+                                            <td th:text="${e.email}"></td>
+                                            <td th:text="${e.role}"></td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="empty-state hidden"><a class="button button-secondary"
+                                    th:href="@{/employee/add}">Add Employee →</a>
+                            </div>
+                        </section>
+                    </div>
+                    <footer class="footer"><span>© 2026 EmployeeHub</span><span>Built for better teams ✦</span></footer>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

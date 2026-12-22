@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EmployeeHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body data-page="login">
+    <main class="auth-screen">
+        <section class="auth-art">
+                <div class="brand brand-light"><span class="brand-mark">EH</span><span>EmployeeHub</span></div>
+                <div class="art-copy">
+                    <span class="eyebrow">Team workspace</span>
+                    <h1>People.<br>Process.<br>Progress.</h1>
+                    <p>Manage employee details and department operations from one clear, organized workspace.</p>
+                </div>
+                <div class="art-bottom"><span class="avatar-stack"><i>A</i><i>M</i><i>E</i></span><span>A better workspace for every team</span></div>
+            <div class="art-orb orb-one"></div>
+            <div class="art-orb orb-two"></div>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                <div class="mobile-brand brand"><span class="brand-mark">EH</span><span>EmployeeHub</span></div>
+                <header class="auth-heading">
+                    <h2 id="authTitle">Welcome</h2>
+                    <p id="authSubtitle">Sign in to continue to your workspace.</p>
+                </header>
+                <form id="authForm" th:action="@{/login}" method="post"><label class="field">Email<input id="authEmail"
+                            type="email" name="email" placeholder="you@company.com" required></label><label
+                        class="field">Password<input id="authPassword" type="password" name="password" placeholder="Enter your password"
+                            minlength="6" required></label>
+                    <div id="authError" class="form-error" role="alert"
+                         th:if="${param.error}">Email or password is incorrect.</div>
+                    <div class="form-error" role="status" th:if="${param.logout}">You have been signed out.</div>
+                    <button id="authSubmit"
+                        class="button button-primary button-wide" type="submit">Sign In →</button>
+                </form>
+                <p class="auth-switch"><span id="authSwitchText">New to EmployeeHub?</span> <a id="authSwitch"
+                        th:href="@{/signup}">Create an account</a></p>
+                <div class="demo-note"><span class="sparkle">✦</span> Administrators can manage employee records and team roles from the dashboard.</div>
+                <p class="auth-legal">Your account information is stored securely in the system database.</p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

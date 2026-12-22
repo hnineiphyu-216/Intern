@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Access denied — EmployeeHub</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="auth-panel" style="min-height:100vh;">
+    <section class="auth-card">
+        <header class="auth-heading">
+            <span class="eyebrow">403 FORBIDDEN</span>
+            <h2>Access denied</h2>
+            <p th:if="${passwordResetDenied}">Managers cannot reset passwords. Please contact an Admin.</p>
+            <p th:unless="${passwordResetDenied}">You do not have permission to view this page.</p>
+        </header>
+        <a th:href="@{/login}" class="button button-primary button-wide">Return to Sign In</a>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Create Account — EmployeeHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body data-page="signup">
+    <main class="auth-screen">
+        <section class="auth-art">
+            <div class="brand brand-light"><span class="brand-mark">EH</span><span>EmployeeHub</span></div>
+            <div class="art-copy"><span class="eyebrow">Join the team</span>
+                <h1>Create.<br>Connect.<br>Grow.</h1>
+                <p>Create your account and get started with your team workspace.</p>
+            </div>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                <div class="mobile-brand brand"><span class="brand-mark">EH</span><span>EmployeeHub</span></div>
+                <header class="auth-heading"><span id="authEyebrow" class="eyebrow">GET STARTED</span>
+                    <h2 id="authTitle">Create an account</h2>
+                </header>
+                <form id="recordForm" th:action="@{/signup}" th:object="${employee}" method="post">
+                            <div id="employeeFields" class="form-grid">
+                                <label class="field" for="name">Name
+                                    <input type="text" id="name" th:field="*{name}" required>
+                                </label>
+                                <label class="field" for="employeeEmail">Email
+                                    <input id="employeeEmail" type="email" th:field="*{email}" required>
+                                </label>
+                                <label class="field" for="signupPassword">Password
+                                    <input id="signupPassword" type="password" th:field="*{password}" minlength="6" required>
+                                </label>
+                                <div class="modal-footer"><button type="reset" id="modalCancel"
+                                    class="button button-secondary">Cancel</button><button type="submit"
+                                    class="button button-primary">Save →</button></div>
+                            </div>
+                        </form>
+                <p class="auth-switch"><span id="authSwitchText">Already have an account?</span> <a id="authSwitch"
+                        th:href="@{/login}">Sign In</a></p>
+                <p class="auth-legal">Your account information is stored securely in the system database.</p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

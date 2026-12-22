@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Member Home — EmployeeHub</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="auth-panel">
+    <section class="auth-card">
+        <header class="auth-heading">
+            <span class="eyebrow">MEMBER WORKSPACE</span>
+            <h2 th:text="|Welcome, ${member.name}|">Welcome</h2>
+            <p>You are signed in successfully.</p>
+        </header>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="button button-primary button-wide">Sign out</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
