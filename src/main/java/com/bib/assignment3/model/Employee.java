@@ -3,6 +3,7 @@ package com.bib.assignment3.model;
 import java.util.HashSet;
 import java.util.Set;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -12,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Employee {
@@ -35,6 +37,12 @@ public class Employee {
     @ManyToMany(fetch=FetchType.LAZY)
     @JoinTable(name="employee_dept", joinColumns=@JoinColumn(name="employee_id"), inverseJoinColumns=@JoinColumn(name="dept_id"))
     private Set<Department> dept = new HashSet<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private Set<Task> tasks = new HashSet<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private Set<TaskImport> taskImports = new HashSet<>();
 
     public int getId() {
         return id;
@@ -74,6 +82,22 @@ public class Employee {
 
     public void setDept(Set<Department> dept) {
         this.dept = dept;
+    }
+
+    public Set<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(Set<Task> tasks) {
+        this.tasks = tasks;
+    }
+
+    public Set<TaskImport> getTaskImports() {
+        return taskImports;
+    }
+
+    public void setTaskImports(Set<TaskImport> taskImports) {
+        this.taskImports = taskImports;
     }
 
     public String getPassword() {

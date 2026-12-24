@@ -28,6 +28,7 @@ public class AdminController {
     public String AdminDashboard(Model model) {
         model.addAttribute("manager_role", employeeService.findEmployeeWithManagerRole());
         model.addAttribute("member_role", employeeService.findEmployeeWithMemberRole());
+        model.addAttribute("user_role", employeeService.findEmployeeWithUserRole());
         model.addAttribute("departments", departmentService.allDepartment());
         return "admin/dashboard";
     }

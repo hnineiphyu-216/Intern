@@ -14,6 +14,8 @@ public interface EmployeeService {
 
     List<Employee> findEmployeeWithManagerRole();
 
+    List<Employee> findEmployeeWithUserRole();
+
     List<EmployeeViewDto> departmentMembersForManager(String managerEmail);
 
     boolean canManagerResetDepartmentMember(String managerEmail, Integer memberId);

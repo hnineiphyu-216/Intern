@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title th:text="${formTitle} + ' — EmployeeHub'">Task — EmployeeHub</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="app-shell">
+    <div class="page-wrap employee-form-page">
+        <div class="page-title-row">
+            <div>
+                <div class="date-label">TASK MANAGEMENT</div>
+                <h1 th:text="${formTitle}">Task</h1>
+            </div>
+        </div>
+        <script th:if="${taskError}" th:inline="javascript">
+            window.alert([[${taskError}]]);
+        </script>
+        <section class="panel employee-form-panel">
+            <form th:action="${formAction}" method="post">
+                <div class="form-grid">
+                    <label class="field" for="taskId">ID
+                        <input id="taskId" type="text"
+                               th:value="${task.id != null ? task.id : 'Generated automatically'}" readonly>
+                    </label>
+                    <label class="field" for="taskName">Name
+                        <input id="taskName" name="name" type="text" maxlength="150"
+                               th:value="${task.name}" required>
+                    </label>
+                    <label class="field" for="startDate">Start date
+                        <input id="startDate" name="startDate" type="date"
+                               th:value="${task.startDate}" required>
+                    </label>
+                    <label class="field" for="endDate">End date
+                        <input id="endDate" name="endDate" type="date"
+                               th:value="${task.endDate}" required>
+                    </label>
+                    <div class="modal-footer">
+                        <a th:href="@{/tasks}" class="button button-secondary">Cancel</a>
+                        <button type="submit" class="button button-primary">Save task</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

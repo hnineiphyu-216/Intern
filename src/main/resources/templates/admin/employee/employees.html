@@ -81,7 +81,6 @@
                                         <a class="button button-secondary table-action"
                                            th:href="@{/employee/{id}/edit(id=${e.id})}">Edit</a>
                                         <a class="button button-secondary table-action"
-                                           th:if="${#strings.toLowerCase(e.role) == 'member' or e.id == currentAdminId}"
                                            th:href="@{/employee/{id}/reset-password(id=${e.id})}">Reset password</a>
                                         <form th:action="@{/employee/{id}/delete(id=${e.id})}"
                                               method="post"

@@ -36,6 +36,7 @@ public class SecurityConfig {
                     .requestMatchers("/employee", "/employee/**").hasRole("ADMIN")
                     .requestMatchers("/manager", "/manager/**").hasRole("MANAGER")
                     .requestMatchers("/member", "/member/**").hasRole("MEMBER")
+                    .requestMatchers("/tasks", "/tasks/**").hasRole("USER")
                     .anyRequest().authenticated())
                 .formLogin(form -> form
                     .loginPage("/login")

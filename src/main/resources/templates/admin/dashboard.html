@@ -138,6 +138,37 @@
                                     th:href="@{/employee/add}">Add Employee →</a>
                             </div>
                         </section>
+                        <section class="panel employee-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2>User Role</h2>
+                                </div>
+                                <a class="text-button" th:href="@{/employee}">Manage Users →</a>
+                            </div>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="e, row : ${user_role}">
+                                            <td th:text="${row.count}"></td>
+                                            <td th:text="${e.name}"></td>
+                                            <td th:text="${e.email}"></td>
+                                            <td th:text="${e.role}"></td>
+                                        </tr>
+                                        <tr th:if="${#lists.isEmpty(user_role)}">
+                                            <td colspan="4" class="empty-state">No User accounts yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
                     </div>
                     <footer class="footer"><span>© 2026 EmployeeHub</span><span>Built for better teams ✦</span></footer>
                 </section>

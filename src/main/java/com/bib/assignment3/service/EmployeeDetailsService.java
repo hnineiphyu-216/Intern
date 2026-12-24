@@ -33,7 +33,8 @@ public class EmployeeDetailsService implements UserDetailsService {
             return "MEMBER";
         }
         String normalized = role.trim().toUpperCase().replace("ROLE_", "");
-        return normalized.equals("ADMIN") || normalized.equals("MANAGER") || normalized.equals("MEMBER")
+        return normalized.equals("ADMIN") || normalized.equals("MANAGER")
+                || normalized.equals("MEMBER") || normalized.equals("USER")
                 ? normalized
                 : "MEMBER";
     }

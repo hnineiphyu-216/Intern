@@ -29,4 +29,19 @@ class LoginSuccessHandlerTest {
 
         verify(response).sendRedirect("/member");
     }
+
+    @Test
+    void redirectsUserToTaskList() throws Exception {
+        HttpServletRequest request = mock(HttpServletRequest.class);
+        HttpServletResponse response = mock(HttpServletResponse.class);
+        when(request.getContextPath()).thenReturn("");
+
+        UsernamePasswordAuthenticationToken authentication =
+                UsernamePasswordAuthenticationToken.authenticated(
+                        "user@example.test", null, List.of(new SimpleGrantedAuthority("ROLE_USER")));
+
+        new LoginSuccessHandler().onAuthenticationSuccess(request, response, authentication);
+
+        verify(response).sendRedirect("/tasks");
+    }
 }

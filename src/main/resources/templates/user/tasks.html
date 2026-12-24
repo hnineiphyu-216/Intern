@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Tasks — EmployeeHub</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="app-shell">
+    <div class="page-wrap">
+        <header class="page-title-row">
+            <div>
+                <div class="date-label">TASK MANAGEMENT</div>
+                <h1>My Tasks</h1>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="button button-secondary">Sign out</button>
+            </form>
+        </header>
+
+        <script th:if="${taskMessage}" th:inline="javascript">
+            window.alert([[${taskMessage}]]);
+        </script>
+        <script th:if="${taskError}" th:inline="javascript">
+            window.alert([[${taskError}]]);
+        </script>
+
+        <section class="panel employee-panel">
+            <div class="panel-heading">
+                <h2>Manage tasks</h2>
+                <a class="button button-primary" th:href="@{/tasks/new}">＋ Create task</a>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Start date</th>
+                        <th>End date</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="task : ${tasks}">
+                        <td th:text="${task.id}"></td>
+                        <td th:text="${task.name}"></td>
+                        <td th:text="${task.startDate}"></td>
+                        <td th:text="${task.endDate}"></td>
+                        <td class="table-actions">
+                            <a class="button button-secondary table-action"
+                               th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit</a>
+                            <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post"
+                                  onsubmit="return confirm('Delete this task?');">
+                                <button type="submit" class="button button-danger table-action">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(tasks)}">
+                        <td colspan="5" class="empty-state">No tasks yet. Create a task or import an Excel file.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel employee-panel">
+            <div class="panel-heading">
+                <h2>Excel import and export</h2>
+                <a class="button button-secondary" th:href="@{/tasks/export}">Export tasks</a>
+            </div>
+            <form th:action="@{/tasks/import}" method="post" enctype="multipart/form-data">
+                <label class="field" for="taskWorkbook">Import Excel workbook
+                    <input id="taskWorkbook" type="file" name="file" accept=".xlsx" required>
+                </label>
+                <button type="submit" class="button button-primary">Import tasks</button>
+            </form>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Imported file</th>
+                        <th>Imported at</th>
+                        <th>Tasks processed</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="file : ${importedFiles}">
+                        <td th:text="${file.fileName}"></td>
+                        <td th:text="${file.importedAt}"></td>
+                        <td th:text="${file.taskCount}"></td>
+                        <td>
+                            <a class="button button-secondary table-action"
+                               th:href="@{/tasks/imports/{id}/download(id=${file.id})}">Download</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(importedFiles)}">
+                        <td colspan="4" class="empty-state">No imported files yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

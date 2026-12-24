@@ -42,6 +42,10 @@ public class EmployeeServiceImplementation implements EmployeeService {
         return employeeRepository.findByRoleIgnoreCase("Manager");
    }
 
+   public List<Employee> findEmployeeWithUserRole() {
+        return employeeRepository.findByRoleIgnoreCase("User");
+   }
+
    @Override
    public List<EmployeeViewDto> departmentMembersForManager(String managerEmail) {
       return employeeRepository.findDepartmentMembersForManager(managerEmail);
@@ -137,6 +141,7 @@ public class EmployeeServiceImplementation implements EmployeeService {
       return switch (normalized) {
          case "ADMIN" -> "Admin";
          case "MANAGER" -> "Manager";
+         case "USER" -> "User";
          default -> "Member";
       };
    }

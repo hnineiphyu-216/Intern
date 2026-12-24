@@ -148,13 +148,25 @@ class PasswordResetServiceTest {
         Employee otherAdmin = new Employee();
         otherAdmin.setId(26);
         otherAdmin.setRole("Admin");
+        Employee manager = new Employee();
+        manager.setId(27);
+        manager.setRole("Manager");
+        Employee user = new Employee();
+        user.setId(28);
+        user.setRole("User");
         when(employeeRepository.findByEmailIgnoreCase("admin@example.test")).thenReturn(Optional.of(admin));
         when(employeeRepository.findById(25)).thenReturn(Optional.of(admin));
         when(employeeRepository.findById(26)).thenReturn(Optional.of(otherAdmin));
+        when(employeeRepository.findById(27)).thenReturn(Optional.of(manager));
+        when(employeeRepository.findById(28)).thenReturn(Optional.of(user));
 
         assertTrue(passwordResetService.adminResetTarget("admin@example.test", 25) == admin);
         assertThrows(IllegalArgumentException.class,
                 () -> passwordResetService.adminResetTarget("admin@example.test", 26));
+        assertThrows(IllegalArgumentException.class,
+                () -> passwordResetService.adminResetTarget("admin@example.test", 27));
+        assertThrows(IllegalArgumentException.class,
+                () -> passwordResetService.adminResetTarget("admin@example.test", 28));
     }
 
     @Test

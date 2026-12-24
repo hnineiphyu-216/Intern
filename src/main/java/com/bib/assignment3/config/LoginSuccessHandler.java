@@ -23,7 +23,11 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
                         .map(authority -> authority.getAuthority())
                         .anyMatch("ROLE_MANAGER"::equals)
                         ? "/manager"
-                        : "/member";
+                        : authentication.getAuthorities().stream()
+                                .map(authority -> authority.getAuthority())
+                                .anyMatch("ROLE_USER"::equals)
+                                ? "/tasks"
+                                : "/member";
         response.sendRedirect(request.getContextPath() + target);
     }
 }

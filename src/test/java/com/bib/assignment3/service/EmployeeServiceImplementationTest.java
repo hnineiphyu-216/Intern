@@ -47,6 +47,20 @@ class EmployeeServiceImplementationTest {
     }
 
     @Test
+    void addEmployeePreservesTheNewUserRole() {
+        Employee employee = new Employee();
+        employee.setName("Task user");
+        employee.setEmail("user@example.test");
+        employee.setPassword("initial-password");
+        employee.setRole("User");
+
+        employeeService.addEmployee(employee);
+
+        assertEquals("User", employee.getRole());
+        verify(employeeRepository).save(employee);
+    }
+
+    @Test
     void managerCanResetDepartmentMember() {
         Employee member = new Employee();
         member.setId(8);
